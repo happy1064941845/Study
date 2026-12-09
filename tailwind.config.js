@@ -9,12 +9,14 @@ export default {
     },
     extend: {
       colors: {
-        ink: "#0B0C0E",
-        panel: "#101216",
-        line: "#232730",
-        acid: "#C6FF4F",
-        amber: "#FFB86B",
-        mute: "#8A9099",
+        ink: "rgb(var(--ink-rgb) / <alpha-value>)",
+        panel: "var(--panel)",
+        line: "var(--line)",
+        acid: "rgb(var(--acid-rgb) / <alpha-value>)",
+        amber: "rgb(var(--amber-rgb) / <alpha-value>)",
+        mute: "rgb(var(--muted-rgb) / <alpha-value>)",
+        danger: "rgb(var(--danger-rgb) / <alpha-value>)",
+        ok: "rgb(var(--ok-rgb) / <alpha-value>)",
       },
       fontFamily: {
         mono: ['"IBM Plex Mono"', '"JetBrains Mono"', "ui-monospace", "monospace"],
