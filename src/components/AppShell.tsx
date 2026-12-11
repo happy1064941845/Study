@@ -6,6 +6,7 @@ import {
   FlaskConical,
   LayoutGrid,
   LogOut,
+  Play,
   Settings,
 } from 'lucide-react'
 import { useAppStore } from '@/store/useAppStore'
@@ -13,6 +14,7 @@ import { useBootstrap } from '@/hooks/useBootstrap'
 
 const links = [
   { to: '/paths', label: '学习路径', icon: LayoutGrid },
+  { to: '/videos', label: '视频课程', icon: Play },
   { to: '/workspaces', label: '我的工作区', icon: FlaskConical },
   { to: '/settings', label: '设置', icon: Settings },
 ]
