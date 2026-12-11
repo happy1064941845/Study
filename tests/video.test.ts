@@ -7,6 +7,7 @@ import {
   formatViews,
   isValidVideoUrl,
   uniqueSources,
+  videoUrlState,
   type Video,
 } from '../src/lib/video'
 import { videos } from '../src/lib/videoData'
@@ -73,10 +74,23 @@ test('URL 校验仅放行 http/https', () => {
   assert.equal(isValidVideoUrl(undefined), false)
 })
 
+test('外链状态区分 valid / invalid / missing', () => {
+  assert.equal(videoUrlState('https://www.bilibili.com/video/BV1'), 'valid')
+  assert.equal(videoUrlState('http://example.com/a'), 'valid')
+  assert.equal(videoUrlState('javascript:alert(1)'), 'invalid')
+  assert.equal(videoUrlState('not-a-url'), 'invalid')
+  assert.equal(videoUrlState('ftp://example.com/a'), 'invalid')
+  assert.equal(videoUrlState(''), 'missing')
+  assert.equal(videoUrlState(undefined), 'missing')
+  assert.equal(videoUrlState('   '), 'missing')
+})
+
 test('播放量格式化与空值占位', () => {
   assert.equal(formatViews(12000), '1.2万')
-  assert.equal(formatViews(1280000), '128.0万')
+  assert.equal(formatViews(1280000), '128万')
   assert.equal(formatViews(999), '999')
+  assert.equal(formatViews(150000000), '1.5亿')
+  assert.equal(formatViews(200000000), '2亿')
   assert.equal(formatViews(undefined), '')
   assert.equal(formatViews(NaN), '')
   assert.equal(EMPTY_PLACEHOLDER, '—')

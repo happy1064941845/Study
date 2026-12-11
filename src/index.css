@@ -1048,6 +1048,18 @@ body {
   border-bottom: 1px solid var(--line-soft);
 }
 
+.video-cover-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.video-cover-link:focus-visible {
+  outline: 2px solid var(--acid);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
 .video-cover-img {
   display: block;
   width: 100%;
@@ -1105,6 +1117,21 @@ body {
   overflow: hidden;
 }
 
+.video-title-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.video-title-link:hover {
+  color: var(--acid);
+}
+
+.video-title-link:focus-visible {
+  outline: 2px solid var(--acid);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
 .video-meta-row {
   display: flex;
   align-items: center;
@@ -1129,6 +1156,16 @@ body {
 
 .video-open:hover {
   color: var(--acid-hover);
+}
+
+.video-open:focus-visible {
+  outline: 2px solid var(--acid);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+.video-open-empty {
+  cursor: default;
 }
 
 .video-error {

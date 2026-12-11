@@ -36,6 +36,7 @@ export default function Videos() {
           <button
             type="button"
             className={`chip ${source === ALL_SOURCES ? 'chip-acid' : ''}`}
+            aria-pressed={source === ALL_SOURCES}
             onClick={() => setSource(ALL_SOURCES)}
           >
             全部
@@ -45,6 +46,7 @@ export default function Videos() {
               type="button"
               key={s}
               className={`chip ${source === s ? 'chip-acid' : ''}`}
+              aria-pressed={source === s}
               onClick={() => setSource(s)}
             >
               {s}
@@ -57,6 +59,7 @@ export default function Videos() {
           <button
             type="button"
             className={`chip ${sort === 'newest' ? 'chip-acid' : ''}`}
+            aria-pressed={sort === 'newest'}
             onClick={() => setSort('newest')}
           >
             最新发布
@@ -64,6 +67,7 @@ export default function Videos() {
           <button
             type="button"
             className={`chip ${sort === 'oldest' ? 'chip-acid' : ''}`}
+            aria-pressed={sort === 'oldest'}
             onClick={() => setSort('oldest')}
           >
             最早发布

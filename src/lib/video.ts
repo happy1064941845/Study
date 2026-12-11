@@ -52,6 +52,19 @@ export function isValidVideoUrl(url?: string): boolean {
   }
 }
 
+export type VideoUrlState = 'valid' | 'invalid' | 'missing'
+
+/**
+ * 分类外链状态，供卡片区分三种渲染：
+ * - 'valid'   非空且为 http/https，可安全跳转；
+ * - 'invalid' 提供了链接但协议非法（如 javascript:、非 URL），需给出失败提示；
+ * - 'missing' 未提供链接（空值/空白串），展示空值占位且不可点。
+ */
+export function videoUrlState(url?: string): VideoUrlState {
+  if (!url || url.trim() === '') return 'missing'
+  return isValidVideoUrl(url) ? 'valid' : 'invalid'
+}
+
 /** 按来源筛选并按发布时间排序；缺发布时间按 0 处理（依赖稳定排序保持相对顺序）。 */
 export function filterAndSortVideos(
   videos: Video[],
@@ -77,10 +90,15 @@ export function uniqueSources(videos: Video[]): string[] {
   ).sort()
 }
 
-/** 播放量人性化：12000 → "1.2万"；缺失/非法 → 空串，页面再回退为占位符。 */
+/** 去掉整数尾随的 ".0"，如 "128.0" → "128"，"1.2" 保持不变。 */
+function trimTrailingZero(value: string): string {
+  return value.endsWith('.0') ? value.slice(0, -2) : value
+}
+
+/** 播放量人性化：12000 → "1.2万"、1280000 → "128万"；缺失/非法 → 空串，页面再回退为占位符。 */
 export function formatViews(views?: number): string {
   if (typeof views !== 'number' || Number.isNaN(views)) return ''
-  if (views >= 100000000) return `${(views / 100000000).toFixed(1)}亿`
-  if (views >= 10000) return `${(views / 10000).toFixed(1)}万`
+  if (views >= 100000000) return `${trimTrailingZero((views / 100000000).toFixed(1))}亿`
+  if (views >= 10000) return `${trimTrailingZero((views / 10000).toFixed(1))}万`
   return String(views)
 }
