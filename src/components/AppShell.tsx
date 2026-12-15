@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import { Navigate, NavLink, useNavigate } from 'react-router-dom'
 import {
   ArrowUpRight,
+  Award,
   Command,
   FlaskConical,
   LayoutGrid,
@@ -26,6 +27,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
   const { ready } = useBootstrap()
   const user = useAppStore((s) => s.user)
   const settings = useAppStore((s) => s.settings)
+  const progress = useAppStore((s) => s.progress)
   const logout = useAppStore((s) => s.logout)
   const navigate = useNavigate()
 
@@ -78,6 +80,9 @@ export default function AppShell({ children }: { children: ReactNode }) {
               title={`托管额度剩余 ${settings ? settings.quotaLimit - settings.quotaUsed : 0} tokens`}
             >
               {settings?.mode === 'byok' ? 'BYOK' : `额度 ${quotaPct}%`}
+            </div>
+            <div className="chip mono" title="累计积分">
+              <Award size={11} /> {progress?.points ?? 0} 积分
             </div>
             <div className="chip mono" title={user.handle}>
               <Command size={11} /> {user.name}

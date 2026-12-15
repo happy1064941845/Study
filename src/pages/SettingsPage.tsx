@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Check, KeyRound, Loader2, Palette, Server, ShieldCheck } from 'lucide-react'
+import { Award, Check, KeyRound, Loader2, Palette, Server, ShieldCheck } from 'lucide-react'
 import { api } from '@/lib/api'
 import { useAppStore } from '@/store/useAppStore'
 import type { Settings } from '@/lib/types'
@@ -31,6 +31,7 @@ const THEME_OPTIONS: Array<{ value: Theme; label: string; desc: string; swatch: 
  */
 export default function SettingsPage() {
   const { theme, setTheme } = useTheme()
+  const progress = useAppStore((s) => s.progress)
   const setSettings = useAppStore((s) => s.setSettings)
   const [settings, setLocal] = useState<Settings | null>(null)
   const [apiKey, setApiKey] = useState('')
@@ -89,9 +90,32 @@ export default function SettingsPage() {
     <div className="rise">
       <div className="kicker mono">SETTINGS</div>
       <h1 className="display mt-3">模型与额度</h1>
-      <p className="muted mt-3 max-w-2xl">
-        原型期提供两种额度模式：托管额度（平台代付，按 token 计量）与自带 Key（BYOK，仅保存掩码）。
-      </p>
+<p className="muted mt-3 max-w-2xl">
+          原型期提供两种额度模式：托管额度（平台代付，按 token 计量）与自带 Key（BYOK，仅保存掩码）。
+        </p>
+
+      <section className="panel-raised p-6 mt-6">
+        <div className="flex items-center justify-between gap-4">
+          <div>
+            <div className="flex items-center gap-2">
+              <Award size={16} className="text-acid" />
+              <h3 className="font-semibold">我的积分</h3>
+            </div>
+            <p className="text-sm muted mt-1 max-w-lg">
+              观看完成视频课程即可获得积分，每完成一个 +10，同一视频重复完成不重复计分；本期仅累计展示，不支持兑换。
+            </p>
+          </div>
+          <div className="text-right shrink-0">
+            <div className="mono text-3xl font-semibold text-acid">
+              {progress?.points ?? 0}
+            </div>
+            <div className="mono muted text-xs">累计积分</div>
+          </div>
+        </div>
+        <div className="mono muted text-xs mt-3">
+          已完成视频 {progress?.completedVideoIds?.length ?? 0} 个
+        </div>
+      </section>
 
       <section className="panel p-6 mt-6">
         <div className="flex items-center gap-2">
