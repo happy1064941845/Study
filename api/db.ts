@@ -4,6 +4,7 @@
 import fs from 'fs'
 import path from 'path'
 import { fileURLToPath } from 'url'
+import { normalizeProgress } from '../shared/points.js'
 
 export interface DbShape {
   users: any[]
@@ -57,9 +58,13 @@ export function getProgress(userId: string) {
       userId,
       completedLessonIds: [],
       lessonState: {},
+      points: 0,
+      completedVideoIds: [],
       updatedAt: new Date().toISOString(),
     }
     store.progress.push(progress)
+    saveDb()
+  } else if (normalizeProgress(progress)) {
     saveDb()
   }
   return progress

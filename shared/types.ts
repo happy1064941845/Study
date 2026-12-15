@@ -87,6 +87,8 @@ export interface Progress {
   userId: string
   completedLessonIds: string[]
   lessonState: Record<string, LessonState>
+  points: number
+  completedVideoIds: string[]
   updatedAt: string
 }
 

@@ -77,6 +77,10 @@ export const api = {
     }),
   completeLesson: (lessonId: string) =>
     request<{ progress: Progress }>(`/progress/${lessonId}/complete`, { method: 'POST' }),
+  completeVideo: (videoId: string) =>
+    request<{ awarded: boolean; progress: Progress }>(`/videos/${videoId}/complete`, {
+      method: 'POST',
+    }),
   templates: () => request<{ templates: Template[] }>('/lab/templates'),
   createWorkspace: (templateId: string, name?: string) =>
     request<{ workspace: WorkspaceType }>('/lab/workspaces', {

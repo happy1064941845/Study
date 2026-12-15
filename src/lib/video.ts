@@ -1,25 +1,12 @@
 /**
- * 视频课程：数据模型 + 纯函数（筛选/排序/URL 校验），供页面与单元测试复用。
+ * 视频课程：纯函数（筛选/排序/URL 校验），供页面与单元测试复用。
+ * Video 数据模型统一定义在 shared/videos.ts（前后端共享），此处透出以便沿用既有导入路径。
  */
+import type { Video } from '../../shared/videos'
+
+export type { Video }
 
 export type VideoSort = 'newest' | 'oldest'
-
-export interface Video {
-  id: string
-  title: string
-  /** 封面图 URL；缺失时展示占位 */
-  cover?: string
-  /** 时长，如 "12:30"；缺失时展示空值占位 */
-  duration?: string
-  /** 来源平台，用于分组/筛选 */
-  source: string
-  /** 播放量；缺失时展示空值占位 */
-  views?: number
-  /** 发布时间（ISO 字符串），用于排序 */
-  publishedAt?: string
-  /** 原始视频链接 */
-  url?: string
-}
 
 export interface VideoQuery {
   source?: string

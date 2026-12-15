@@ -19,6 +19,7 @@ import tutorRoutes from './routes/tutor.js'
 import checkpointRoutes from './routes/checkpoint.js'
 import settingsRoutes from './routes/settings.js'
 import meRoutes from './routes/me.js'
+import videoRoutes from './routes/videos.js'
 
 // for esm mode
 const __filename = fileURLToPath(import.meta.url)
@@ -44,6 +45,7 @@ app.use('/api/lab', labRoutes)
 app.use('/api/tutor', tutorRoutes)
 app.use('/api/checkpoint', checkpointRoutes)
 app.use('/api/settings', settingsRoutes)
+app.use('/api/videos', videoRoutes)
 
 /**
  * health
