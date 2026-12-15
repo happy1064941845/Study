@@ -6,6 +6,7 @@ import Course from '@/pages/Course'
 import Lab from '@/pages/Lab'
 import Workspaces from '@/pages/Workspaces'
 import SettingsPage from '@/pages/SettingsPage'
+import Videos from '@/pages/Videos'
 import { useTheme } from '@/hooks/useTheme'
 
 /**
@@ -65,6 +66,14 @@ export default function App() {
           element={
             <AppShell>
               <SettingsPage />
+            </AppShell>
+          }
+        />
+        <Route
+          path="/videos"
+          element={
+            <AppShell>
+              <Videos />
             </AppShell>
           }
         />
